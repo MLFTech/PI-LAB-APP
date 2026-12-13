@@ -7,16 +7,18 @@
 
   /* ---- formatting helpers for the solver's answer ---- */
   const sym = (s) => esc(s).replace(/_(\w+)/, '<sub>$1</sub>');                       // C_F -> C<sub>F</sub>
-  const pow = (name, e) => esc(name) + (e === 1 ? '' : `<sup>${String(e).replace('-', '−')}</sup>`);
-  /** terms [{name, exp}] -> fraction HTML */
+  /** the size of a term's power as text: '2', or a fraction such as '1/2' (the solver sends `frac` for those) */
+  const absPow = (t) => (t.frac ? t.frac.replace('-', '') : String(Math.abs(t.exp)));
+  const pow = (t) => { const a = absPow(t); return esc(t.name) + (a === '1' ? '' : `<sup>${a}</sup>`); };
+  /** terms [{name, exp, frac?}] -> fraction HTML; negative powers go below the line */
   function expr(terms) {
-    const top = terms.filter((t) => t.exp > 0).map((t) => pow(t.name, t.exp)), bot = terms.filter((t) => t.exp < 0).map((t) => pow(t.name, -t.exp));
+    const top = terms.filter((t) => t.exp > 0).map(pow), bot = terms.filter((t) => t.exp < 0).map(pow);
     return bot.length ? P.frac(top.join(' ') || '1', bot.join(' ')) : top.join(' ');
   }
-  /** plain text version for copying */
+  /** plain text version for copying, e.g. t g^(1/2)/(L^(1/2)) */
   function exprTxt(terms) {
-    const p = (t, e) => t.name + (e === 1 ? '' : P.sup(e));
-    const top = terms.filter((t) => t.exp > 0).map((t) => p(t, t.exp)), bot = terms.filter((t) => t.exp < 0).map((t) => p(t, -t.exp));
+    const p = (t) => { const a = absPow(t); return t.name + (a === '1' ? '' : t.frac ? `^(${a})` : P.sup(a)); };
+    const top = terms.filter((t) => t.exp > 0).map(p), bot = terms.filter((t) => t.exp < 0).map(p);
     return bot.length ? `${top.join(' ') || '1'}/(${bot.join(' ')})` : top.join(' ');
   }
   /** named-number badge: "Reynolds number · 1/Re" with its formula and meaning */
@@ -82,7 +84,7 @@
         <div class="math work__eq">${g.id} = ${esc(g.target_name)} ${g.letters.map((l) => `${esc(l.name)}<sup>${l.letter}</sup>`).join(' ')}</div>
         <div class="math work__eq">= ${dimHtml(r, g.target)} ${g.letters.map((l) => `(${dimHtml(r, l.var)})<sup>${l.letter}</sup>`).join(' ')} = ${g.check}</div>
         <p class="work__l">Power of each dimension = 0:</p><div class="math work__eqs">${g.equations.map((e) => `<div><b>${e.dim}:</b> ${esc(e.text)}</div>`).join('')}</div>
-        <p class="work__l">Powers that make every equation true:</p><p class="work__sol math">${g.letters.map((l) => `${l.letter} = ${l.value}`).join(', ')}${g.scale !== 1 ? ` &nbsp;(then raised to the power ${g.scale})` : ''}</p></details>`}</li>`;
+        <p class="work__l">Powers that make every equation true:</p><p class="work__sol math">${g.letters.map((l) => `${l.letter} = ${l.value}`).join(', ')}</p></details>`}</li>`;
     const fnLine = (list, f) => (dep ? `${f(dep)} = f ( ${list.filter((g) => g !== dep).map(f).join(', ')} )` : `f ( ${list.map(f).join(', ')} ) = 0`);
     const final = rows || res.groups, depR = rows ? rows[res.groups.indexOf(dep)] : dep;
     const eqs = [

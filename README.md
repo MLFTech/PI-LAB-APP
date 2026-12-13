@@ -21,7 +21,7 @@ img/logo.svg          the logo (header and browser tab)
 js/core/util.js       helpers + registries
 js/components/        reusable widgets: symbol-keyboard.js (symbol keyboard)
 js/templates/         layouts only: home.js, guide.js, exercise.js, calculator.js, feedback.js
-js/activities/        interactive exercise types: sort, balance, crew, tuner, exponents, equation, tunnel
+js/activities/        interactive exercise types: sort, balance, crew, tuner, exponents, equation
 js/app.js             header + hash router + data loader
 backend/              Django project: pilab_site/ (settings, urls) + pigroups/ (solver + AI extractor)
 data/manifest.js      list of data files to load
@@ -59,7 +59,7 @@ so it needs only Django (no numpy / scipy / sympy).
 
 ```
 engine.py        dimension matrix, rank, exact solve, every valid repeating set, the working (power equation
-                 for each dimension and the powers that solve them), clears fractional powers
+                 for each dimension and the powers that solve them); fractional powers stay fractions (t·g^(1/2)/L^(1/2))
 named_groups.py  reads each variable as a physical kind (symbol + dimensions) and recognises ~30 named numbers:
                  Re, Ma, Fr, Eu, We, Sr, Ca, Bo, Ga, force/power/flow/head/torque coefficients, Pr, Nu, St, Pe,
                  Ec, Br, Gr, Ra, Fo, Ja, Sc, Le, βΔT … also inverses/powers (1/Re, Fr²) and products (Re·Pr)

@@ -48,10 +48,6 @@ table.vt{border-collapse:collapse;width:100%;font-size:clamp(14px,1.3vw,17px);mi
 @media (max-width:900px){.g4{grid-template-columns:1fr}}
 /* step 5 */
 .expcard{padding:16px 18px;text-align:left}.expcard b{font-size:18px}
-.kinds{margin-top:14px;padding-top:12px;border-top:2.5px dashed var(--dash);display:flex;flex-direction:column;gap:8px}
-.kinds h4{font-size:15px;margin-bottom:2px}
-.kind{padding:8px 12px;border:2px solid var(--ink);border-radius:10px 4px 10px 4px;background:var(--pale);font-size:clamp(14px,1.15vw,15.5px);line-height:1.45;color:var(--body)}
-.kind b{display:block;color:var(--ink)}.kind i{font-family:var(--serif)}.kind em{display:block;margin-top:2px;color:var(--blue);font-style:normal;font-weight:700}
 .howto{margin:4px 0 4px 22px;display:flex;flex-direction:column;gap:4px;font-size:clamp(14.5px,1.2vw,16.5px);line-height:1.5;color:var(--body)}
 .expcards{display:flex;flex-direction:column;gap:16px}
 .exp__t{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2vw,24px)!important;padding-bottom:8px;border-bottom:2px dashed var(--dash)}

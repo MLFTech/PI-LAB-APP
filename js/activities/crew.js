@@ -26,7 +26,7 @@
         const isDep = v.id === dep.id, inC = crew.includes(v.id);
         return `<div class="tile ${inC ? 'in' : ''} ${isDep ? 'blocked' : ''}" data-cand="${v.id}" role="button" tabindex="0"><div class="sy">${v.sym}</div><div class="nmx">${v.name}</div><div class="dm">[ ] ${P.dimStr(v.dim)}</div><small>${isDep ? 'dependent · locked' : inC ? '✓ in crew' : 'tap to add'}</small></div>`;
       }).join('')}</div></div>
-        <div class="crew"><div><b>Your crew</b><div style="font-size:12px;color:var(--mute)">${crew.length} of ${K} slots</div></div><div class="crew__slots">${DIMS.map((i) => `<div class="slot ${c[i] ? 'full' : ''}">${c[i] ? c[i].sym : ''}</div>`).join('')}</div>
+        <div class="crew"><div><b>Your crew</b><div style="font-size:12px;color:var(--mute)">${crew.length} of ${K} slots</div></div><div class="crew__slots">${DIMS.map((d, i) => `<div class="slot ${c[i] ? 'full' : ''}">${c[i] ? c[i].sym : ''}</div>`).join('')}</div>
         <div class="lamps">coverage ${DIMS.map((d, i) => `<span class="lamp ${c.some((v) => v.dim[dimIdx[i]] !== 0) ? 'on' : ''}">${d}</span>`).join('')}</div></div>
         ${banner ? `<div class="banner">${banner}</div>` : ''}</div>
         <div class="sk rules sk--sm"><h4>Live rule check</h4>${R.map((r) => `<div class="rule ${r.st}"><span class="ic">${r.st === 'pass' ? '✓' : r.st === 'fail' ? '✗' : '·'}</span><span><b>${r.t}</b><small>${r.s}</small></span></div>`).join('')}</div></div>`;

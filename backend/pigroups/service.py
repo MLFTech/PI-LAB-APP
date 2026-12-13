@@ -64,14 +64,21 @@ class Solver:
         k = [self.kinds[j] for j in S]
         pref = sum(2 for x in k if x in GEOMETRIC | FLOW | FLUID)
         mix = 3 if (set(k) & GEOMETRIC and set(k) & FLOW and set(k) & FLUID) else 0
-        size = sum(abs(e) for g in groups for e in g['exps'].values())
-        scaled = sum(1 for g in groups if g['scale'] != 1)
-        return 3 * named + pref + mix - 0.05 * size - 4 * scaled
+        size = float(sum(abs(e) for g in groups for e in g['exps'].values()))
+        fractional = sum(1 for g in groups if g['fractional'])   # prefer sets with whole-number powers
+        return 3 * named + pref + mix - 0.05 * size - 4 * fractional
 
     # ---- output
     def term_list(self, exps):
-        """[{var, name, exp}] with the group's own variable first, then the rest in input order."""
-        return [{'var': i, 'name': self.vars[i]['name'], 'exp': e} for i, e in sorted(exps.items())]
+        """[{var, name, exp, frac?}] in input order. A fractional power is sent as a number (for its sign and size)
+        plus `frac`, its exact text such as '1/2' or '-3/2', which the page shows as the power."""
+        out = []
+        for i, e in sorted(exps.items()):
+            t = {'var': i, 'name': self.vars[i]['name'], 'exp': e if isinstance(e, int) else float(e)}
+            if not isinstance(e, int):
+                t['frac'] = f'{e.numerator}/{e.denominator}'
+            out.append(t)
+        return out
 
     def group_out(self, g, idx):
         return {
@@ -79,7 +86,7 @@ class Solver:
             'has_dependent': g['has_dependent'], 'given': g['given'],
             'terms': self.term_list(g['exps']), 'check': self.p.check(g['exps']),
             'letters': [{**l, 'name': self.vars[l['var']]['name']} for l in g['letters']],
-            'equations': g['equations'], 'scale': g['scale'],
+            'equations': g['equations'], 'fractional': g['fractional'],
             'named': self.named(g['exps']),
         }
 
@@ -121,10 +128,6 @@ class Solver:
                 warnings.append(f'{v["name"]} does not appear in any group: no combination of the other variables can '
                                 f'cancel its dimensions, so it cannot affect a dimensionless result. Check that it belongs '
                                 f'in the problem, or add the variable that pairs with it.')
-        for g in primary[2]:
-            if g['scale'] != 1:
-                warnings.append(f'The powers for the group of {self.vars[g["target"]]["name"]} came out as fractions, so the '
-                                f'group was raised to the power {g["scale"]} to clear them (a power of a Π group is still a Π group).')
         if p.dep is not None and not any(self.vars[p.dep]['dims']):
             warnings.append(f'The dependent variable {self.vars[p.dep]["name"]} is already dimensionless, so it is a group on its own.')
 

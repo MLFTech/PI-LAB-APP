@@ -78,10 +78,14 @@ class Engine(SimpleTestCase):
                                                   V('c', [0, 1, 0, 0]), V('ρ', [1, -3, 0, 0]), V('μ', [1, -1, -1, 0])]})
         self.assertIn({'α': 1}, [exps(g) for g in r['result']['groups']])
 
-    def test_fractional_powers_are_cleared(self):
+    def test_fractional_powers_stay_fractions(self):
         r = solve({'dependent': 0, 'variables': [V('t', [0, 0, 1, 0]), V('L', [0, 1, 0, 0]), V('g', [0, 1, -2, 0])]})
-        self.assertEqual(exps(r['result']['groups'][0]), {'t': 2, 'L': -1, 'g': 1})
-        self.assertTrue(r['warnings'])
+        g = r['result']['groups'][0]
+        self.assertEqual(exps(g), {'t': 1, 'L': -0.5, 'g': 0.5})            # t·√(g/L), not t²·g/L
+        self.assertEqual({t['name']: t.get('frac') for t in g['terms']}, {'t': None, 'L': '-1/2', 'g': '1/2'})
+        self.assertEqual(g['check'], 'L⁰ T⁰')
+        self.assertFalse(r['warnings'])
+        json.dumps(r)                                                       # the answer is still plain JSON
 
     def test_bad_repeating_choices(self):
         cases = [

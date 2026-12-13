@@ -56,7 +56,6 @@
         { type: 'repeating',
           dependent: ['It is the quantity whose value <b>depends on the others</b>: the result you are trying to predict. In this problem it is the lift F. Change the speed, chord, angle or air and F responds.',
             'The other five are <b>independent variables</b>: you set them freely in the tunnel. F cannot be a repeating variable because it would show up in every group, and we could no longer isolate it in Π₁.'],
-          kinds: { 'Geometric property': 'chord length c', 'Flow property': 'flight speed V', 'Fluid property': 'air density ρ' },
           check: { title: 'Check our choice: ρ, V, c', items: ['✓ Three repeating variables for k = 3 dimensions (rule 1)', '✓ One of each kind: c is geometric, V is a flow property, ρ is a fluid property (rule 2)', '✓ F is left out (rule 3)', '✓ ρ, V, c together cover M, L and T (rule 5)', '✓ α is skipped: already dimensionless (rule 6)', '✗ μ is not chosen: less basic, it would sit in every Π (rules 9–10)'] },
           pis: ['Π₁ = f ( ρ, V, c, F )', 'Π₂ = f ( ρ, V, c, μ )', 'Π₃ = α&nbsp; (already a group)'] },
         { type: 'note', html: 'tip: other choices work too, but some give more familiar numbers' }] },

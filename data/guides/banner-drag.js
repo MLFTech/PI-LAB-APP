@@ -35,7 +35,6 @@
         { type: 'repeating',
           dependent: ['It is the quantity whose value <b>depends on the others</b>: the result you are trying to predict. In this problem it is the drag D. Fly faster, or tow a bigger banner, and D changes.',
             'The other five are <b>independent variables</b>: they are set by the flight and the banner. D cannot be a repeating variable because it would appear in Π₂ and Π₃ as well, and we could no longer isolate it in Π₁.'],
-          kinds: { 'Geometric property': 'banner length l', 'Flow property': 'airspeed V∞', 'Fluid property': 'air density ρ∞' },
           check: { title: 'Check our choice: ρ∞, V∞, l', items: ['✓ Three repeating variables for k = 3 dimensions (rule 1)', '✓ One of each kind: l is geometric, V∞ is a flow property, ρ∞ is a fluid property (rule 2)', '✓ D is left out (rule 3)', '✓ Together they cover M, L and T (rule 5)', '✓ None is dimensionless, none share dimensions (rules 6–7)', '✗ h is not chosen: same dimensions as l (rule 7)', '✗ μ∞ is not chosen: less basic, it would sit in every Π (rules 9–10)'] },
           pis: ['Π₁ = g₁ ( ρ∞, V∞, l, D )', 'Π₂ = g₂ ( ρ∞, V∞, l, μ∞ )', 'Π₃ = g₃ ( ρ∞, V∞, l, h )'] },
         { type: 'note', html: 'tip: other choices work too, but some give more familiar numbers' }] },

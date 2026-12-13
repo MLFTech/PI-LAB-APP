@@ -8,8 +8,7 @@
     equation: (b) => `<div class="eq sk sk--sm" style="${b.size ? `font-size:${b.size}` : ''}">${b.html}</div>`,
     table: (b) => `<div class="scroll-x"><table class="vt"><tr>${b.head.map((h) => `<th>${h}</th>`).join('')}</tr>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`,
     cells: (b) => `<div class="cells ${b.cols === 2 ? 'c2' : 'c3'}">${b.items.map((i) => `<div class="sk cell" style="${i.bg ? `background:${i.bg}` : ''}">${i.html}${i.sub ? `<small>${i.sub}</small>` : ''}</div>`).join('')}</div>`,
-    repeating: (b) => `<div class="g4"><div class="sk gl"><h3>Guidelines for repeating variables</h3>${P.shared.guidelines.map((g, i) => `<div class="gi"><i>${i + 1}</i><span>${g}</span></div>`).join('')}
-        ${P.shared.propertyKinds ? `<div class="kinds"><h4>The three kinds of property</h4>${P.shared.propertyKinds.map((k) => `<div class="kind"><b>${k.name}</b><span>${k.html}</span>${b.kinds && b.kinds[k.name] ? `<em>here: ${b.kinds[k.name]}</em>` : ''}</div>`).join('')}</div>` : ''}</div>
+    repeating: (b) => `<div class="g4"><div class="sk gl"><h3>Guidelines for repeating variables</h3>${P.shared.guidelines.map((g, i) => `<div class="gi"><i>${i + 1}</i><span>${g}</span></div>`).join('')}</div>
       <div class="sides"><div class="sk side sk--cream"><h3>What is a dependent variable?</h3>${b.dependent.map((t) => `<p>${t}</p>`).join('')}</div>
       <div class="sk side"><h3>${b.check.title}</h3>${b.check.items.map((c) => `<div class="ok">${c}</div>`).join('')}</div></div></div>
       <div class="cells c3" style="margin-top:8px">${b.pis.map((t) => `<div class="sk cell">${t}</div>`).join('')}</div>`,

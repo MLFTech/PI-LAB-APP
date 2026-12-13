@@ -16,13 +16,12 @@
   const S = PiLab.sub;
   PiLab.registerExercise({
     id: 'sphere-drag', tabLabel: 'Exercise 1 · Sphere drag', crumb: 'Drag on a sphere',
-    title: 'Sphere in the wind', highlight: 'learn Pi by doing', minutes: 35,
-    subtitle: 'Six hands-on activities. Drag, solve and build your way from raw variables to a wind-tunnel prediction, no quiz boxes.',
+    title: 'Sphere in the wind', highlight: 'learn Pi by doing', minutes: 27,
+    subtitle: 'Five hands-on activities. Drag, solve and build your way from raw variables to the final equation, no quiz boxes.',
     problem: {
       text: 'An engineer places a sphere in an airflow and wants the aerodynamic drag force acting on it. Experience says the drag depends on four things: the fluid density, the fluid velocity, the sphere diameter and the dynamic viscosity.',
       equation: `F${S('D')} = f ( ρ, V, D, μ )`,
-      partB: `<b>Part B · similarity</b><br>A 1:5 scale model is tested in a wind tunnel. Full size: D = 0.50 m at 10 m/s, same fluid.`,
-      goal: '<b>Goal:</b> replace the variables with a few dimensionless groups, then predict a full-size sphere from a small model.', figure,
+      goal: '<b>Goal:</b> replace the variables with a few dimensionless groups and find how they are related.', figure,
     },
     /* dim = exponents of [M, L, T]; role: dep | ind | out; common:false marks a "less basic" variable */
     variables: [
@@ -51,16 +50,12 @@
         curveNote: 'Illustrative sphere-drag correlation (log–log), not a measurement.',
         tiles: [
           { id: 'p1', kind: 'lhs', html: `F${S('D')} / (ρV²D²)` }, { id: 'p2', kind: 'inv', html: 'μ / (ρVD)' }, { id: 're', kind: 'ok', html: 'Re = ρVD / μ' }] },
-      { type: 'tunnel', pill: 'Predict', pillSub: 'Tunnel simulator · 8 min', title: 'Run the wind tunnel', subtitle: 'Similarity · 1:5 model, same fluid, Reynolds similarity', tag: 'Tunnel simulator', checkLabel: 'Check match',
-        intro: 'Slide the tunnel speed for the 1:5 model until its Reynolds number matches the full-size sphere. Only then does the force-ratio panel unlock, and you can drag the scaling terms together to predict the model-to-prototype drag.',
-        Vp: 10, Dp: 0.5, Dm: 0.1, start: 30, Vmax: 80, tol: 0.02, scaleLabel: '1 : 5',
-        tiles: [{ id: 'v', ok: true, html: `V${S('m')} / V${S('p')}` }, { id: 'd', ok: true, html: `D${S('m')} / D${S('p')}` }, { id: 'r', ok: false, html: `ρ${S('m')} / ρ${S('p')}` }] },
     ],
     finalResult: {
       groups: [`Π₁ = ${PiLab.frac(`F${S('D')}`, 'ρ V² D²')}`, `Π₂ = ${PiLab.frac('ρ V D', 'μ')} = Re`],
       fn: `${PiLab.frac(`F${S('D')}`, 'ρ V² D²')} = f ( Re )`,
     },
     footer: [{ label: '← Guide', href: '#/guide' }, { label: 'Open the calculator →', href: '#/calculator', primary: true }],
-    source: 'BuckinghamEdu · exercises adapted from the sphere drag and 1:5 model similarity problem',
+    source: 'BuckinghamEdu · exercises adapted from the sphere drag problem',
   });
 })();

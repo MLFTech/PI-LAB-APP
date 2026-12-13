@@ -13,7 +13,6 @@ Differences from BuckinghamPy:
 """
 from fractions import Fraction
 from itertools import combinations
-from math import lcm
 
 DIMS = ('M', 'L', 'T', 'Θ')
 LETTERS = 'abcdefgh'
@@ -208,7 +207,7 @@ class Problem:
         for i in rest:
             x = self.vars[i]['dims']
             g = {'target': i, 'has_dependent': i == self.dep, 'given': not any(x),
-                 'letters': [], 'equations': [], 'scale': 1}
+                 'letters': [], 'equations': [], 'fractional': False}
             if g['given']:
                 g['exps'] = {i: 1}
                 groups.append(g)
@@ -216,12 +215,12 @@ class Problem:
             sol = solve_exact(R, [-x[d] for d in self.used])
             if sol is None:                   # cannot happen for a valid set, kept as a guard
                 return None
-            scale = lcm(*(f.denominator for f in sol)) if sol else 1
-            exps = {i: scale}
+            # powers stay exact: whole numbers as int, others as fractions (e.g. 1/2), never scaled away
+            exps = {i: 1}
             for j, a in zip(S, sol):
                 if a:
-                    exps[j] = int(a * scale)
-            g.update(exps=exps, scale=scale,
+                    exps[j] = int(a) if a.denominator == 1 else a
+            g.update(exps=exps, fractional=any(a.denominator != 1 for a in sol),
                      letters=[{'letter': l, 'var': j, 'value': fmt(a)} for l, j, a in zip(letters, S, sol)],
                      equations=[{'dim': DIMS[d], 'text': power_equation(x[d], [self.vars[j]['dims'][d] for j in S], letters)}
                                 for d in self.used])
