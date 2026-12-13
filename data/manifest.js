@@ -3,6 +3,6 @@
 window.PiLabManifest = {
   shared: ['data/shared.js', 'data/home.js','data/calculator.js', 'data/feedback.js', 'data/keyboard.js',
            'data/symbols/fluid-mechanics.js', 'data/symbols/heat-transfer.js'],
-  guides: ['data/guides/airfoil-force.js', 'data/guides/wing-lift.js'],
+  guides: ['data/guides/banner-drag.js', 'data/guides/wing-lift.js'],
   exercises: ['data/exercises/sphere-drag.js', 'data/exercises/radiator-heat.js'],
 };

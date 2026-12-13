@@ -35,9 +35,13 @@
     steps: [
       { title: 'Identify the variables', blocks: [
         { type: 'p', html: 'List the quantity you want, the lift F, and every quantity it depends on. Count the angle of attack too: it has no dimensions, but it still takes part in the problem. Together they make <b>n = 6</b> variables.' },
-        { type: 'table', head: ['Symbol', 'Quantity', 'Role'], rows: [
-          ['F', 'Lift force', '<b>Dependent</b> · what we want to predict'], ['V', 'Flight speed', '<b>Independent</b> · flow condition'], ['c', 'Chord length', '<b>Independent</b> · geometry'],
-          ['ρ', 'Air density', '<b>Independent</b> · fluid property'], ['μ', 'Air viscosity', '<b>Independent</b> · fluid property'], ['α', 'Angle of attack', '<b>Independent</b> · wing attitude (already dimensionless)']] }] },
+        { type: 'table', head: ['Symbol', 'Quantity', 'Unit (SI)', 'Role'], rows: [
+          ['F', 'Lift force', 'N &nbsp;(kg·m·s⁻²)', '<b>Dependent</b> · what we want to predict'],
+          ['V', 'Flight speed', 'm·s⁻¹', '<b>Independent</b> · flow condition'],
+          ['c', 'Chord length', 'm', '<b>Independent</b> · geometry'],
+          ['ρ', 'Air density', 'kg·m⁻³', '<b>Independent</b> · fluid property'],
+          ['μ', 'Air viscosity', 'Pa·s &nbsp;(kg·m⁻¹·s⁻¹)', '<b>Independent</b> · fluid property'],
+          ['α', 'Angle of attack', 'rad &nbsp;(no dimension)', '<b>Independent</b> · wing attitude (already dimensionless)']] }] },
       { title: 'Write each variable in fundamental dimensions', blocks: [
         { type: 'p', html: 'Use mass (M), length (L) and time (T). All three appear, so <b>k = 3</b>. The angle of attack has no dimensions at all.' },
         { type: 'cells', cols: 3, items: [{ html: '[F] = M L T⁻²' }, { html: '[V] = L T⁻¹' }, { html: '[c] = L' }, { html: '[ρ] = M L⁻³' }, { html: '[μ] = M L⁻¹ T⁻¹' }, { html: '[α] = 1', sub: 'dimensionless' }] }] },
@@ -89,7 +93,7 @@
             { title: 'Scale up the lift', eq: `F${S('m')} = 16 kN → F${S('p')} ≈ 4.3 kN`, text: 'the predicted lift on the full-size wing', hl: true }],
             note: `assumed values: prototype c${S('p')} = 2 m, V${S('p')} = 60 m/s in air (ρ = 1.2 kg/m³, μ = 1.8×10⁻⁵ Pa·s); model c${S('m')} = 0.5 m in water (ρ = 998 kg/m³, μ = 1.0×10⁻³ Pa·s); lift referenced to c²` } }] },
     ],
-    footer: [{ label: '← Example 1', href: '#/guide/airfoil-force' }, { label: 'Try the exercises →', href: '#/exercise', primary: true }],
+    footer: [{ label: '← Example 1', href: '#/guide/banner-drag' }, { label: 'Try the exercises →', href: '#/exercise', primary: true }],
     source: 'Example adapted from Prof. Cimbala’s “Dimensional Analysis and Similarity” notes (Penn State ME) · Variable-selection guidelines adapted from lecture slide 7-16',
   });
 })();

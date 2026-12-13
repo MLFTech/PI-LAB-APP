@@ -18,6 +18,8 @@ urlpatterns = [
     path('', views.index, name='index'),
     path('robots.txt', views.robots, name='robots'),
     path('sitemap.xml', views.sitemap, name='sitemap'),
+    # Google Search Console's verification file (google<code>.html in the site folder)
+    re_path(r'^(?P<path>google[0-9a-f]+\.html)$', serve_fresh, {'document_root': settings.FRONTEND_DIR}),
     # the front end's own files. Fine for development and small deployments; behind a real web server
     # (nginx ...) serve css/, js/, data/ and img/ directly instead.
     re_path(r'^(?P<path>(?:css|js|data|img)/.+)$', serve_fresh, {'document_root': settings.FRONTEND_DIR}),

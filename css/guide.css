@@ -4,10 +4,13 @@
 .pbox{padding:clamp(18px,2.2vw,30px);display:flex;flex-direction:column;gap:16px}
 .pbox .eq{font-size:clamp(20px,2.4vw,30px)}
 .fig{padding:12px;position:relative;display:flex;flex-direction:column;justify-content:center}
-.fig svg{display:block;width:100%;height:auto}
+.fig svg,.fig img{display:block;width:100%;height:auto}
 .fig .cap{font-size:14px;color:var(--blue);padding:4px 10px}
 .cap__ar::before{content:"← "}
-/* phones and narrow tablets: one column, with the problem's illustration above the statement */
+/* phones and narrow tablets, and wide (banner-shaped) pictures on any screen:
+   one column, with the problem's illustration above the statement */
+.prob--wide{grid-template-columns:1fr}.prob--wide .fig{order:-1}.prob--wide .cap__ar::before{content:"↓ "}
+.prob--wide .fig img{max-width:980px;margin:0 auto}
 @media (max-width:900px){
   .prob{grid-template-columns:1fr}
   .prob .fig{order:-1}
@@ -24,7 +27,8 @@
   .step{grid-template-columns:1fr}
   .step__num{display:flex;align-items:center;gap:10px;text-align:left}.step__num span{margin:0}.step__num b{margin:0;width:48px;height:48px;font-size:28px}
 }
-table.vt{border-collapse:collapse;width:100%;font-size:clamp(14px,1.3vw,17px);min-width:460px}
+table.vt{border-collapse:collapse;width:100%;font-size:clamp(14px,1.3vw,17px);min-width:560px}
+.vt td:nth-child(3):not(:last-child){white-space:nowrap}   /* the Unit column */
 .vt th{text-align:left;font-size:15px;color:var(--mute);padding:6px 12px;border-bottom:2.5px solid var(--ink)}
 .vt td{padding:9px 12px;border-bottom:2px dashed var(--dash)}
 .vt td:first-child{font-family:var(--serif);font-style:italic;font-size:1.25em;white-space:nowrap}

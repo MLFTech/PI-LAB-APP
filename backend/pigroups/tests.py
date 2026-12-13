@@ -137,6 +137,9 @@ class Api(SimpleTestCase):
         self.assertEqual(self.client.get('/js/app.js').status_code, 200)
         self.assertEqual(self.client.get('/img/logo.svg').status_code, 200)
         self.assertEqual(self.client.get('/img/favicon-48.png').status_code, 200)
+        self.assertEqual(self.client.get('/img/guides/banner-drag.png').status_code, 200)
+        self.assertContains(self.client.get('/google4b18edabb8fd1bb2.html'), 'google-site-verification')
+        self.assertEqual(self.client.get('/google_not_hex.html').status_code, 404)
 
     def test_search_engine_files(self):
         page = self.client.get('/').content.decode()
